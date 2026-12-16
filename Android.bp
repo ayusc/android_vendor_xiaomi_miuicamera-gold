@@ -1,0 +1,427 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+}
+
+genrule {
+    name: "MiuiCamera_apk",
+    srcs: [
+        "proprietary/system_ext/priv-app/MiuiCamera/MiuiCamera.apk.gz.part00",
+        "proprietary/system_ext/priv-app/MiuiCamera/MiuiCamera.apk.gz.part01",
+        "proprietary/system_ext/priv-app/MiuiCamera/MiuiCamera.apk.gz.part02",
+    ],
+    out: ["MiuiCamera.apk"],
+    cmd: "cat $(in) | gzip -dc > $(out)",
+}
+
+dex_import {
+    name: "miui-cameraopt",
+    owner: "xiaomi",
+    jars: ["proprietary/system_ext/framework/miui-cameraopt.jar"],
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "MiuiCamera",
+    owner: "xiaomi",
+    apk: ":MiuiCamera_apk",
+    overrides: [
+        "Aperture",
+        "ApertureLensLauncher",
+        "Camera",
+        "Camera2",
+        "GoogleCameraGo",
+    ],
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    enforce_uses_libs: false,
+    required: [
+        "miui-cameraopt",
+        "libmiuicamera_shim.xiaomi",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.graphics.common-V5-ndk",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/android.hardware.graphics.common-V5-ndk.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hidl.memory.block@1.0",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/android.hidl.memory.block@1.0.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.camera.atms-V1-ndk",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.mediatek.hardware.camera.atms-V1-ndk.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.camera.atms@1.0",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.mediatek.hardware.camera.atms@1.0.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.camera.isphal-V1-ndk",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so"],
+            shared_libs: [
+                "android.hardware.graphics.common-V5-ndk",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.mediatek.hardware.camera.isphal@1.0",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.mediatek.hardware.camera.isphal@1.0.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.xiaomi.hardware.misys@1.0",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.xiaomi.hardware.misys@1.0.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.xiaomi.hardware.misys@3.0",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.xiaomi.hardware.misys@3.0.so"],
+            shared_libs: [
+                "android.hidl.memory.block@1.0",
+                "vendor.xiaomi.hardware.misys@1.0",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libmisys_jni.xiaomi",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libmisys_jni.xiaomi.so"],
+            shared_libs: [
+                "vendor.xiaomi.hardware.misys@1.0",
+                "vendor.xiaomi.hardware.misys@3.0",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libmtkisp_metadata_sys",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libmtkisp_metadata_sys.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libmodemenhance_aidl_client",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libmodemenhance_aidl_client.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libopencl-camera",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libopencl-camera.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcamera_algoup_jni.xiaomi",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libcamera_algoup_jni.xiaomi.so"],
+            shared_libs: [
+                "libmiuicamera_shim.xiaomi",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcamera_ispinterface_jni.xiaomi",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libcamera_ispinterface_jni.xiaomi.so"],
+            shared_libs: [
+                "libmiuicamera_shim.xiaomi",
+                "libmtkisp_metadata_sys",
+                "vendor.mediatek.hardware.camera.isphal@1.0",
+                "vendor.mediatek.hardware.camera.isphal-V1-ndk",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcamera_mianode_jni.xiaomi",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libcamera_mianode_jni.xiaomi.so"],
+            shared_libs: [
+                "libmiuicamera_shim.xiaomi",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcameradngimpl",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libcameradngimpl.so"],
+            shared_libs: [
+                "libmiuicamera_shim.xiaomi",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcameraimpl",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libcameraimpl.so"],
+            shared_libs: [
+                "libmodemenhance_aidl_client",
+                "libopencl-camera",
+                "vendor.mediatek.hardware.camera.atms@1.0",
+                "vendor.mediatek.hardware.camera.atms-V1-ndk",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcameraopt",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libcameraopt.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcameraopt_jni",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libcameraopt_jni.so"],
+            shared_libs: [
+                "libcameraopt",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcammsger",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libcammsger.so"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
