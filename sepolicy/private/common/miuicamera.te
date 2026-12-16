@@ -1,0 +1,3 @@
+# Allow MiuiCamera to access camera HAL AIDL/HIDL services and graphics allocator buffers
+hal_client_domain(priv_app, hal_camera)
+hal_client_domain(platform_app, hal_camera)

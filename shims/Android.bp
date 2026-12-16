@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libmiuicamera_shim.xiaomi",
+    srcs: ["miuicamera_shim.cpp"],
+    system_ext_specific: true,
+    compile_multilib: "64",
+}
