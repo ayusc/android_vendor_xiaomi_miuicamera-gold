@@ -1,4 +1,4 @@
-# android_vendor_xiaomi_miuicamera-gold
+# Redmi Note 13 5G / 13R Pro / POCO X6 Neo 5G (gold/iron) HyperOS Camera Addon
 
 Prebuilt HyperOS Camera (`com.android.camera` v6.1.000660.1) for Xiaomi Redmi Note 13 5G / 13R Pro / POCO X6 Neo 5G (`gold` / `iron`).
 
