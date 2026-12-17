@@ -1,3 +1,0 @@
-# Allow MiuiCamera (targetSdk <= 36) to access camera HAL services on Android 17+
-hal_client_domain(priv_app_36, hal_camera)
-hal_client_domain(platform_app_36, hal_camera)
