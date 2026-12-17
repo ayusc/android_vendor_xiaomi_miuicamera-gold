@@ -17,8 +17,8 @@ PRODUCT_PACKAGES += \
     MiuiCamera \
     miui-cameraopt \
     libmiuicamera_shim.xiaomi \
-    android.hardware.graphics.common-V5-ndk \
-    android.hidl.memory.block@1.0 \
+    android.hardware.graphics.common-V5-ndk.miuicamera \
+    android.hidl.memory.block@1.0.miuicamera \
     libcamera_algoup_jni.xiaomi \
     libcamera_ispinterface_jni.xiaomi \
     libcamera_mianode_jni.xiaomi \
