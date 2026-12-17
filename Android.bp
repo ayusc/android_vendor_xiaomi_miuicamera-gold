@@ -85,7 +85,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.camera.atms-V1-ndk",
+    name: "vendor.mediatek.hardware.camera.atms-V1-ndk.miuicamera",
+    stem: "vendor.mediatek.hardware.camera.atms-V1-ndk",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -102,7 +103,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.camera.atms@1.0",
+    name: "vendor.mediatek.hardware.camera.atms@1.0.miuicamera",
+    stem: "vendor.mediatek.hardware.camera.atms@1.0",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -119,7 +121,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.camera.isphal-V1-ndk",
+    name: "vendor.mediatek.hardware.camera.isphal-V1-ndk.miuicamera",
+    stem: "vendor.mediatek.hardware.camera.isphal-V1-ndk",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -139,7 +142,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.mediatek.hardware.camera.isphal@1.0",
+    name: "vendor.mediatek.hardware.camera.isphal@1.0.miuicamera",
+    stem: "vendor.mediatek.hardware.camera.isphal@1.0",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -156,7 +160,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.xiaomi.hardware.misys@1.0",
+    name: "vendor.xiaomi.hardware.misys@1.0.miuicamera",
+    stem: "vendor.xiaomi.hardware.misys@1.0",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -173,7 +178,8 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.xiaomi.hardware.misys@3.0",
+    name: "vendor.xiaomi.hardware.misys@3.0.miuicamera",
+    stem: "vendor.xiaomi.hardware.misys@3.0",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -184,7 +190,7 @@ cc_prebuilt_library_shared {
             srcs: ["proprietary/system_ext/lib64/vendor.xiaomi.hardware.misys@3.0.so"],
             shared_libs: [
                 "android.hidl.memory.block@1.0.miuicamera",
-                "vendor.xiaomi.hardware.misys@1.0",
+                "vendor.xiaomi.hardware.misys@1.0.miuicamera",
             ],
         },
     },
@@ -204,8 +210,8 @@ cc_prebuilt_library_shared {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libmisys_jni.xiaomi.so"],
             shared_libs: [
-                "vendor.xiaomi.hardware.misys@1.0",
-                "vendor.xiaomi.hardware.misys@3.0",
+                "vendor.xiaomi.hardware.misys@1.0.miuicamera",
+                "vendor.xiaomi.hardware.misys@3.0.miuicamera",
             ],
         },
     },
@@ -298,8 +304,8 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libmiuicamera_shim.xiaomi",
                 "libmtkisp_metadata_sys",
-                "vendor.mediatek.hardware.camera.isphal@1.0",
-                "vendor.mediatek.hardware.camera.isphal-V1-ndk",
+                "vendor.mediatek.hardware.camera.isphal@1.0.miuicamera",
+                "vendor.mediatek.hardware.camera.isphal-V1-ndk.miuicamera",
             ],
         },
     },
@@ -361,8 +367,8 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libmodemenhance_aidl_client",
                 "libopencl-camera",
-                "vendor.mediatek.hardware.camera.atms@1.0",
-                "vendor.mediatek.hardware.camera.atms-V1-ndk",
+                "vendor.mediatek.hardware.camera.atms@1.0.miuicamera",
+                "vendor.mediatek.hardware.camera.atms-V1-ndk.miuicamera",
             ],
         },
     },

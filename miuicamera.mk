@@ -31,12 +31,12 @@ PRODUCT_PACKAGES += \
     libmodemenhance_aidl_client \
     libmtkisp_metadata_sys \
     libopencl-camera \
-    vendor.mediatek.hardware.camera.atms-V1-ndk \
-    vendor.mediatek.hardware.camera.atms@1.0 \
-    vendor.mediatek.hardware.camera.isphal-V1-ndk \
-    vendor.mediatek.hardware.camera.isphal@1.0 \
-    vendor.xiaomi.hardware.misys@1.0 \
-    vendor.xiaomi.hardware.misys@3.0
+    vendor.mediatek.hardware.camera.atms-V1-ndk.miuicamera \
+    vendor.mediatek.hardware.camera.atms@1.0.miuicamera \
+    vendor.mediatek.hardware.camera.isphal-V1-ndk.miuicamera \
+    vendor.mediatek.hardware.camera.isphal@1.0.miuicamera \
+    vendor.xiaomi.hardware.misys@1.0.miuicamera \
+    vendor.xiaomi.hardware.misys@3.0.miuicamera
 
 # Device features
 PRODUCT_COPY_FILES += \
