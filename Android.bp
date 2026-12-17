@@ -22,9 +22,6 @@ dex_import {
     owner: "xiaomi",
     jars: ["proprietary/system_ext/framework/miui-cameraopt.jar"],
     system_ext_specific: true,
-    dex_preopt: {
-        enabled: false,
-    },
 }
 
 android_app_import {
