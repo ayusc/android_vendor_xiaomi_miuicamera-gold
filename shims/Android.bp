@@ -5,7 +5,7 @@
 
 cc_library_shared {
     name: "libmiuicamera_shim.xiaomi",
-    srcs: ["miuicamera_shim.cpp"],
+    srcs: ["miuicamera_shim.c"],
     system_ext_specific: true,
     compile_multilib: "64",
 }
